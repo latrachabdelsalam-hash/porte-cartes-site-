@@ -95,7 +95,7 @@ footer.site .logo{color:#fff;margin-bottom:.6rem}
 </head>
 <body>
 
-<p class="bandeau">Livraison suivie offerte dès 30 € · Retours sous 30 jours</p>
+<p class="bandeau">Livraison suivie 3,90 € · Retours sous 30 jours</p>
 <header>
   <p class="logo">Porte<span>lia</span></p>
   <nav>
@@ -117,7 +117,7 @@ footer.site .logo{color:#fff;margin-bottom:.6rem}
       <h1>Le porte-cartes fin qui remplace le portefeuille épais</h1>
       <p class="etoiles">★★★★★ <span>4,8/5 — avis clients vérifiés</span></p>
       <p class="prix"><s>39,90 €</s>24,90 €<span class="promo">-38 %</span></p>
-      <p class="tva">TVA incluse. Livraison suivie 3,90 €, offerte dès 30 € d'achat.</p>
+      <p class="tva">TVA incluse. Livraison suivie 3,90 € en France métropolitaine.</p>
 
       <label class="choix">Couleur : <span id="nom-couleur">Noir</span></label>
       <div class="couleurs" id="couleurs"></div>
@@ -194,7 +194,7 @@ footer.site .logo{color:#fff;margin-bottom:.6rem}
     <div id="lignes-panier"></div>
     <p class="total"><span>Total</span><span id="total">0,00 €</span></p>
     <button class="cta" id="btn-commander" type="button">Commander</button>
-    <p class="note-paiement" id="note-paiement">Paiement par carte bancaire, PayPal et Apple Pay. Livraison suivie offerte dès 30 €.</p>
+    <p class="note-paiement" id="note-paiement">Paiement sécurisé par Stripe. Livraison suivie 3,90 €.</p>
   </div>
 </div>
 
@@ -273,8 +273,12 @@ $("tiroir").addEventListener("click", e => {
 });
 $("btn-commander").addEventListener("click", () => {
   if (!panier.length) { alert("Votre panier est vide."); return; }
-  $("note-paiement").textContent =
-    "La commande en ligne arrive très bientôt : la boutique est en cours de branchement au paiement sécurisé. Merci pour votre patience !";
+  const totalArticles = panier.reduce((s, l) => s + l.quantite, 0);
+  const reference = panier.map(l => l.couleur + "x" + l.quantite).join("-");
+  $("note-paiement").textContent = "Redirection vers le paiement sécurisé Stripe…";
+  window.location.href =
+    "https://buy.stripe.com/6oUcN5bMZbmhdt8a9l2Fa00?prefilled_quantity=" +
+    totalArticles + "&client_reference_id=" + encodeURIComponent(reference);
 });
 
 afficherCouleurs();
