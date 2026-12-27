@@ -286,6 +286,66 @@ $("couleurs").addEventListener("click", e => {
   afficherCouleurs();
 });
 
+
+const TEXTES = {
+  metal: {
+    avantages: [
+      ["Fin comme une carte", "Quelques millimètres d'épaisseur. Il disparaît dans la poche avant, sans la bosse du portefeuille classique."],
+      ["Coque rigide", "La coque métal protège vos cartes des chocs et des pliures, au quotidien comme en voyage."],
+      ["Jusqu'à 10 cartes", "Compartiments en accordéon : vos cartes se déploient en éventail et se retrouvent en un geste."],
+      ["Finition soignée", "Métal brossé au rendu premium, fermeture par encoche et ouverture en un clic."]
+    ],
+    avis: [
+      "« Je ne sens même plus mon portefeuille dans la poche. La qualité est au rendez-vous. »",
+      "« Enfin un étui qui tient toutes mes cartes sans gonfler. L'ouverture en éventail est très pratique. »",
+      "« Très pratique au quotidien. Je recommande la finition dorée, elle est magnifique. »"
+    ],
+    faq: [
+      ["Combien de cartes peut-on mettre dedans ?", "Jusqu'à 10 cartes selon leur épaisseur, rangées dans les compartiments en accordéon."],
+      ["Comment s'ouvre l'étui ?", "Il s'ouvre comme un livre : les compartiments en accordéon déploient vos cartes en éventail pour choisir la bonne en un geste."]
+    ],
+    pied: "Étui cartes métal ultra-fin · Paiement sécurisé · Retours 30 jours",
+    titreOnglet: "Portelia — Étui cartes métal ultra-fin"
+  },
+  cuir: {
+    avantages: [
+      ["Fin et léger", "Un format plat qui glisse dans la poche avant ou arrière, sans la bosse du portefeuille classique."],
+      ["Cuir PU souple", "Une matière douce au toucher, facile à entretenir, qui protège vos cartes au quotidien."],
+      ["Fentes multiples", "Plusieurs emplacements pour vos cartes essentielles, visibles et accessibles en un geste."],
+      ["6 couleurs", "Noir, café, gris, bleu, vert ou rose : choisissez la couleur qui vous ressemble."]
+    ],
+    avis: [
+      "« Je ne sens même plus mon portefeuille dans la poche. La qualité est au rendez-vous. »",
+      "« Enfin un porte-cartes qui tient toutes mes cartes sans gonfler. Très pratique au quotidien. »",
+      "« Très pratique, et la couleur café est magnifique. Je recommande. »"
+    ],
+    faq: [
+      ["Combien de cartes peut-on mettre dedans ?", "Plusieurs cartes dans les fentes prévues, selon leur épaisseur."],
+      ["En quelle matière est-il ?", "En cuir PU souple, doux au toucher et facile à entretenir avec un chiffon humide."]
+    ],
+    pied: "Porte-cartes cuir PU · Paiement sécurisé · Retours 30 jours",
+    titreOnglet: "Portelia — Porte-cartes cuir PU"
+  }
+};
+function afficherTextes() {
+  const t = TEXTES[modele.id];
+  document.querySelectorAll(".avantages article").forEach((a, i) => {
+    a.querySelector("h3").textContent = t.avantages[i][0];
+    a.querySelector("p:not(.icone)").textContent = t.avantages[i][1];
+  });
+  document.querySelectorAll(".avis blockquote p:not(.etoiles)").forEach((p, i) => {
+    p.textContent = t.avis[i];
+  });
+  document.querySelectorAll(".faq details").forEach((d, i) => {
+    if (i < 2) {
+      d.querySelector("summary").textContent = t.faq[i][0];
+      d.querySelector("p").textContent = t.faq[i][1];
+    }
+  });
+  document.querySelector("footer.site p:nth-of-type(2)").textContent = t.pied;
+  document.title = t.titreOnglet;
+}
+
 function afficherProduit() {
   $("titre-produit").textContent = modele.titre;
   $("prix-produit").innerHTML = modele.prixHtml;
@@ -293,6 +353,7 @@ function afficherProduit() {
   $("badge-matiere").textContent = modele.badgeMatiere;
   $("badge-livraison").textContent = modele.badgeLivraison;
   afficherModeles();
+  afficherTextes();
   afficherCouleurs();
   afficherQuantite();
 }
